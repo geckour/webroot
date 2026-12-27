@@ -40,21 +40,15 @@ a {
 
 .ripple {
     opacity: 0;
-    transform: scale(0);
     border-radius: 100%;
     background-color: #8aa4b0;
+    transition: opacity 0.3s ease;
 }
 
-.ripple-on {
-    animation: ripple-on-anim 0.3s ease 0s 1;
-    animation-fill-mode: forwards;
-}
-
-.ripple-off {
+.items a:active .ripple {
     opacity: 0.4;
-    transform: scale(1);
-    animation: ripple-off-anim 0.3s ease 0s 1;
-    animation-fill-mode: forwards;
+    transition: none;
+    animation: ripple-on-anim 0.3s ease;
 }
 
 .footer {
@@ -64,17 +58,15 @@ a {
 @keyframes ripple-on-anim {
     from {
         opacity: 1;
-    }
-
-    to {
-        opacity: 0.4;
-        transform: scale(1);
+        transform: scale(0);
     }
 }
 
-@keyframes ripple-off-anim {
-    to {
-        opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+    .ripple,
+    .items a:active .ripple {
+        animation: none;
+        transition: none;
     }
 }
 
